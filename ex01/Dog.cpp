@@ -35,15 +35,10 @@ void Dog::makeSound() const
 
 void Dog::setIdea(int index, const std::string& idea)
 {
-	if (index >= 0 && index < 100)
-		_brain->ideas[index] = idea;
+	_brain->setIdea(index, idea);
 }
 
 const std::string& Dog::getIdea(int index) const
 {
-	static const std::string empty = "";
-
-	if (index < 0 || index >= 100)
-		return empty;
-	return _brain->ideas[index];
+	return _brain->getIdea(index);
 }

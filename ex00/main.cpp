@@ -25,14 +25,15 @@ int main()
 	std::cout << std::endl << "===== 2. Wrong family (no virtual) =====" << std::endl;
 	{
 		const WrongAnimal* meta = new WrongAnimal();
-		const WrongAnimal* i = new WrongCat();
+		const WrongCat* wc = new WrongCat();
+		const WrongAnimal* i = wc;
 
 		std::cout << i->getType() << " " << std::endl;
 		i->makeSound(); // WrongAnimal sound!
 		meta->makeSound();
 
 		delete meta;
-		delete i;
+		delete wc; // deleted through its real type: no virtual destructor needed
 	}
 	std::cout << std::endl << "===== 3. WrongCat used directly =====" << std::endl;
 	{
